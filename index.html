@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoQuest - DSA Practice Game</title>
+    <link rel="stylesheet" href="algoquest.css">
+    <link rel="stylesheet" href="algoquest.js">
+</head>
+
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="section active">
+        <div class="container">
+            <div class="logo">
+                <h1>🎮 AlgoQuest</h1>
+                <p class="tagline" data-en="Master Data Structures & Algorithms" data-ta="தரவு கட்டமைப்புகள் மற்றும் அல்காரிதம்களை மாஸ்டர் செய்யுங்கள்">Master Data Structures & Algorithms</p>
+            </div>
+            <div class="login-box">
+                <h2 data-en="Welcome, Champion!" data-ta="வரவேற்கிறோம், சாம்பியன்!">Welcome, Champion!</h2>
+                <input type="text" id="usernameInput" placeholder="Enter your name" maxlength="20" aria-label="Username">
+                <button id="loginBtn" class="btn btn-primary" data-en="Start Quest" data-ta="பயணத்தை தொடங்கு">Start Quest</button>
+                <p class="hint" data-en="Enter your name to begin your coding adventure" data-ta="உங்கள் குறியீட்டு சாகசத்தை தொடங்க உங்கள் பெயரை உள்ளிடவும்">Enter your name to begin your coding adventure</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stage Map Section -->
+    <div id="stageMapSection" class="section">
+        <div class="header">
+            <div class="user-info">
+                <span class="username-display">👤 <span id="usernameDisplay"></span></span>
+                <span class="score-display">⭐ <span id="totalScore">0</span></span>
+                <button id="resetProgressBtn" type="button">Reset Progress</button>
+            </div>
+            <div>
+                <header>Welcome</header>
+            </div>
+            <div class="header-actions">
+                <button id="langToggle" class="btn btn-small">🌐 தமிழ்</button>
+                <button id="logoutBtn" class="btn btn-small btn-danger" data-en="Logout" data-ta="அமர்வு முடி">Logout</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <h1 class="section-title" data-en="Choose Your Challenge" data-ta="உங்கள் சவாலை தேர்வு செய்யுங்கள்">Choose Your Challenge</h1>
+            <div id="stageMap" class="stage-map"></div>
+        </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quizSection" class="section">
+        <div class="header">
+            <div class="quiz-info">
+                <span id="stageTitle">Stage 1</span>
+                <span id="questionNumber">Question 1/20</span>
+            </div>
+            <div class="header-actions">
+                <button id="langToggleQuiz" class="btn btn-small">🌐 தமிழ்</button>
+                <button id="backToMapBtn" class="btn btn-small" data-en="Exit" data-ta="நீங்கிடு">Exit</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <div class="quiz-content">
+                <div class="score-combo">
+                    <div class="current-score">Score: <span id="quizScore">0</span></div>
+                    <div id="comboDisplay" class="combo-display"></div>
+                </div>
+
+                <div id="questionCard" class="question-card">
+                    <h2 id="questionText" class="question-text"></h2>
+                    <div id="optionsContainer" class="options-container"></div>
+                </div>
+
+                <div id="feedback" class="feedback"></div>
+
+                <button id="nextBtn" class="btn btn-primary" style="display: none;" data-en="Next Question" data-ta="அடுத்த கேள்வி">Next Question</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="resultsSection" class="section">
+        <div class="container">
+            <div class="results-card">
+                <h1 class="results-title" data-en="Stage Complete!" data-ta="நிலை முடிந்தது!">Stage Complete!</h1>
+                <div class="results-stats">
+                    <div class="stat">
+                        <span class="stat-label" data-en="Final Score" data-ta="இறுதி மதிப்பெண்">Final Score</span>
+                        <span id="finalScore" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label" data-en="Correct Answers" data-ta="சரியான பதில்கள்">Correct Answers</span>
+                        <span id="correctCount" class="stat-value">0/20</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label" data-en="Accuracy" data-ta="துல்லியம்">Accuracy</span>
+                        <span id="accuracy" class="stat-value">0%</span>
+                    </div>
+                </div>
+                <div id="stageUnlockMessage" class="unlock-message"></div>
+                <button id="backToMapFromResults" class="btn btn-primary" data-en="Continue" data-ta="தொடரவும்">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Audio Elements -->
+    <audio id="correctSound" preload="auto">
+        <source src="sounds/success.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="wrongSound" preload="auto">
+        <source src="sounds/hit.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="stageCompleteSound" preload="auto">
+        <source src="sounds/success.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="algoquest-questions.js"></script>
+    <script src="algoquest.js"></script>
+
+</body>
+
+</html>
